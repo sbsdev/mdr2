@@ -152,7 +152,8 @@
                 :dtb:revisionDescription :revision_description
                 :dtb:totalTime :total_time
                 :dtb:audioFormat :audio_format]
-               (partition 2))]
+               (partition 2))
+          :when (or (not= meta-key :source_date) (some? (:source_date production)))]
       [::dtb/meta {:name (name meta-name) :content ((get conversions meta-key meta-key) production)}])]
    (cond
      library_number (commercial-audiobook title creator language)

@@ -71,7 +71,10 @@
     (let [zipper (-> dtbook io/file xml/parse zip/xml-zip)]
       (for [[key paths] param-mapping
             :let [value (key production)]
-            :when (not (validate-paths zipper value paths))]
+            :when (not (or (validate-paths zipper value paths)
+                           (and (= key :source_date)
+                                (nil? value)
+                                (every? nil? (get-paths zipper paths)))))]
         (error-message key value (distinct (get-paths zipper paths)))))
     (catch SAXParseException e
       [(.getMessage e)])))

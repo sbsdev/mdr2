@@ -79,7 +79,10 @@
     (meta-node? node "ncc:sourceEdition") (update-meta-node node source_edition)
     (meta-node? node "ncc:sourcePublisher") (update-meta-node node source_publisher)
     (meta-node? node "ncc:multimediaType") (update-meta-node node multimedia_type)
-    (= (:tag node) ::xhtml/head) (insert-kbytesize-node node encoded_size)
+    (= (:tag node) ::xhtml/head)
+    (cond-> (insert-kbytesize-node node encoded_size)
+      (nil? source_date)
+      (update :content #(remove (fn [child] (meta-node? child "ncc:sourceDate")) %)))
     :else node))
 
 (defn handle-smil-node
